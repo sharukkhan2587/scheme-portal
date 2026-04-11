@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Scheme Portal</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+.section{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+</style>
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+<div class="card shadow p-4 col-md-5 mx-auto">
+
+<h3 class="text-center mb-4">Scheme Portal</h3>
+
+
+<!-- LOGIN SECTION -->
+<div id="loginSection" class="section active">
+
+
+
+<form method="post" action="/login">
+
+<div class="mb-3">
+<input type="text" name="username" class="form-control" placeholder="Username">
+</div>
+
+<div class="mb-3">
+<input type="password" name="password" class="form-control" placeholder="Password">
+</div>
+
+<button type="submit" class="btn btn-primary w-100">Login</button>
+
+<p class="text-danger mt-3 text-center" th:text="${error}"></p>
+
+</form>
+
+<div class="text-center mt-3">
+
+<a href="#" onclick="showRegister()">Create Account</a>
+<br>
+<a href="#" onclick="showForgot()">Forgot Password?</a>
+
+</div>
+
+</div>
+
+
+<!-- REGISTER SECTION -->
+<div id="registerSection" class="section">
+
+<h5 class="text-center mb-3">User Registration</h5>
+
+<form action="/registerUser" method="post">
+
+<div class="mb-3">
+<input type="email" name="email" class="form-control" placeholder="Enter Email">
+</div>
+
+<div class="mb-3">
+<button type="button" class="btn btn-secondary w-100">Send OTP</button>
+</div>
+
+<div class="mb-3">
+<input type="text" name="otp" class="form-control" placeholder="Enter OTP">
+</div>
+
+<div class="mb-3">
+<input type="password" name="password" class="form-control" placeholder="Create Password">
+</div>
+
+<div class="mb-3">
+<input type="password" name="confirmPassword" class="form-control" placeholder="Confirm Password">
+</div>
+
+<button type="submit" class="btn btn-success w-100">Complete Registration</button>
+
+</form>
+
+<div class="text-center mt-3">
+<a href="#" onclick="showLogin()">Back to Login</a>
+</div>
+
+</div>
+
+
+<!-- FORGOT PASSWORD -->
+<div id="forgotSection" class="section">
+
+<h5 class="text-center mb-3">Reset Password</h5>
+
+<form action="/resetPassword" method="post">
+
+<div class="mb-3">
+<input type="email" name="email" class="form-control" placeholder="Enter Email">
+</div>
+
+<div class="mb-3">
+<button type="button" class="btn btn-secondary w-100">Send OTP</button>
+</div>
+
+<div class="mb-3">
+<input type="text" name="otp" class="form-control" placeholder="Enter OTP">
+</div>
+
+<div class="mb-3">
+<input type="password" name="password" class="form-control" placeholder="New Password">
+</div>
+
+<div class="mb-3">
+<input type="password" name="confirmPassword" class="form-control" placeholder="Confirm Password">
+</div>
+
+<button type="submit" class="btn btn-warning w-100">Reset Password</button>
+
+</form>
+
+<div class="text-center mt-3">
+<a href="#" onclick="showLogin()">Back to Login</a>
+</div>
+
+</div>
+
+
+</div>
+</div>
+
+
+<script>
+
+function showRegister(){
+document.getElementById("loginSection").classList.remove("active");
+document.getElementById("forgotSection").classList.remove("active");
+document.getElementById("registerSection").classList.add("active");
+}
+
+function showLogin(){
+document.getElementById("registerSection").classList.remove("active");
+document.getElementById("forgotSection").classList.remove("active");
+document.getElementById("loginSection").classList.add("active");
+}
+
+function showForgot(){
+document.getElementById("loginSection").classList.remove("active");
+document.getElementById("registerSection").classList.remove("active");
+document.getElementById("forgotSection").classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
